@@ -117,11 +117,7 @@ export function WebHeaderBar({ lang }: { lang: Lang }) {
         <div className="mt-auto flex w-full shrink-0 flex-col items-center gap-3 pt-4">
           {langSwitch(false)}
           {/* Bloque decorativo: no enlaza a ninguna parte. */}
-          <div aria-hidden="true" className="grid h-14 w-full place-items-center border-t border-rule bg-ink text-paper">
-            <svg width="18" height="18" viewBox="0 0 14 14" aria-hidden="true">
-              <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" strokeWidth="1.3" />
-            </svg>
-          </div>
+          <div aria-hidden="true" className="h-14 w-full border-t border-rule bg-ink" />
         </div>
       </div>
 
