@@ -23,7 +23,17 @@ export const infraConstitutionalDemocracy: Article = {
   title: "Infra-constitutional democracy",
   dek: "The erosion of constitutional rights is the main cause of democracy's crisis of legitimacy.",
   date: "2026-12-08",
-  authors: [{ name: "Alejandro Peña", role: "Founder and Executive Director" }],
+  authors: [
+    {
+      name: "Alejandro Peña",
+      role: "Founder and Executive Director",
+      links: [
+        { label: "Substack", href: "https://substack.com/@alejandropenja" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/alejandropenja/" },
+        { label: "Bluesky", href: "https://bsky.app/profile/alejandropenja.bsky.social" },
+      ],
+    },
+  ],
   cover: {
     src: "/home/participatory-democracy-v-dem-europe.png",
     width: 2560,

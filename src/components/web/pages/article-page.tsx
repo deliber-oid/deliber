@@ -41,6 +41,7 @@ const TEXT = {
     readOnSubstack: "Leer en Substack",
     subscribe: "Suscribirme",
     aboutAuthors: "Sobre la autoría",
+    authorProfiles: (name: string) => `${name} en redes sociales`,
     originally: (site: string) => `Publicado originalmente en el ${site} el`,
     updated: "Actualizado el",
     keepReading: "Seguir leyendo",
@@ -64,6 +65,7 @@ const TEXT = {
     readOnSubstack: "Read on Substack",
     subscribe: "Subscribe",
     aboutAuthors: "About the author",
+    authorProfiles: (name: string) => `${name} on social media`,
     originally: (site: string) => `Originally published by the ${site} on`,
     updated: "Updated on",
     keepReading: "Keep reading",
@@ -283,7 +285,7 @@ export function ArticlePage({ lang, slug }: { lang: Lang; slug: string }) {
             <Label className="text-graphite">{t.aboutAuthors}</Label>
             <ul className="mt-4 space-y-3">
               {article.authors.map((person, index) => (
-                <li key={`${person.name}-${index}`} className="flex items-center gap-4">
+                <li key={`${person.name}-${index}`} className="flex flex-wrap items-center gap-x-4 gap-y-3">
                   {person.name === FOUNDER.name ? (
                     <img src={FOUNDER.image} alt="" width={96} height={96} loading="lazy" className="size-12 shrink-0 rounded-full object-cover" />
                   ) : (
@@ -293,6 +295,22 @@ export function ArticlePage({ lang, slug }: { lang: Lang; slug: string }) {
                     <span className="block text-[1.05rem] leading-tight">{person.name}</span>
                     {person.role ? <span className="mt-1 block text-sm text-graphite">{person.role}</span> : null}
                   </span>
+                  {person.links?.length ? (
+                    <ul aria-label={t.authorProfiles(person.name)} className="flex flex-wrap gap-2 max-sm:basis-full sm:ml-auto">
+                      {person.links.map((link) => (
+                        <li key={link.href}>
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex border border-rule px-3 py-2 transition-colors hover:bg-ink hover:text-paper"
+                          >
+                            <Label>{link.label}</Label>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               ))}
             </ul>

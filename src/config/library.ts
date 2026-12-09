@@ -23,7 +23,10 @@ export { lineById, lineLabel, normalizeSearch, researchLines, type ResearchLine 
 
 /* ——— Tipos ——— */
 
-export type Person = { name: string; role?: string };
+/** Enlace a un perfil público del autor (Substack, LinkedIn, Bluesky…). */
+export type ProfileLink = { label: string; href: string };
+
+export type Person = { name: string; role?: string; links?: ProfileLink[] };
 
 /** Imagen. `width` y `height` (píxeles reales del archivo) van a Open Graph y a los datos estructurados. */
 export type Picture = { src: string; alt: string; caption?: string; width?: number; height?: number };

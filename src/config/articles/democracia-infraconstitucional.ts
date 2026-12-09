@@ -23,7 +23,17 @@ export const democraciaInfraconstitucional: Article = {
   title: "La democracia infraconstitucional",
   dek: "La erosión de los derechos constitucionales es la causa principal de la crisis de legitimidad de la democracia.",
   date: "2026-12-08",
-  authors: [{ name: "Alejandro Peña", role: "Fundador y Director General" }],
+  authors: [
+    {
+      name: "Alejandro Peña",
+      role: "Fundador y Director General",
+      links: [
+        { label: "Substack", href: "https://substack.com/@alejandropenja" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/alejandropenja/" },
+        { label: "Bluesky", href: "https://bsky.app/profile/alejandropenja.bsky.social" },
+      ],
+    },
+  ],
   cover: {
     src: "/home/democracia-participativa-v-dem-europa.png",
     width: 2560,
