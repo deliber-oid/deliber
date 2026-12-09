@@ -1,0 +1,17 @@
+node_modules
+data
+.next
+out
+dist
+.vercel
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Locales / no publicar
+node_modules.trash
+*.zip
+.cursor

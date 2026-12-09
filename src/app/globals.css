@@ -1,0 +1,502 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-tight), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-hover: var(--highlight-hover);
+  --color-highlight-ink: var(--highlight-ink);
+  --color-highlight-mid: var(--highlight-mid);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-ink: var(--ink);
+  --color-shell: var(--shell);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-agree: var(--agree);
+  --color-agree-foreground: var(--agree-foreground);
+  --color-disagree: var(--disagree);
+  --color-disagree-foreground: var(--disagree-foreground);
+  --color-pass: var(--pass);
+  --color-pass-foreground: var(--pass-foreground);
+  --font-label: var(--font-tight), ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #efefed;
+  --color-rule: #141414;
+  --color-rose: #f8cbd5;
+  --color-ochre: #b39659;
+  --color-leaf: #4fca7b;
+  --color-vermilion: #e4532b;
+  --color-graphite: #5f5f5b;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 6px);
+  --radius-xl: calc(var(--radius) + 12px);
+}
+
+@utility tile {
+  border-radius: 1.85rem;
+  background-color: var(--tile);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 0.05);
+}
+
+@utility tile-muted {
+  border-radius: 1.85rem;
+  background-color: var(--tile-muted);
+}
+
+@utility tile-ink {
+  border-radius: 1.85rem;
+  background-color: #171717;
+  color: #fafafa;
+}
+
+@utility tile-accent {
+  border-radius: 1.85rem;
+  background-color: var(--highlight);
+  color: #171717;
+}
+
+@utility bg-wash {
+  background-color: #f7f6f3;
+}
+
+@utility bg-wash-card {
+  background-color: var(--highlight);
+}
+
+:root {
+  --radius: 1.35rem;
+  --highlight: #ff8a1f;
+  --highlight-hover: #e67300;
+  --highlight-ink: #b34700;
+  --highlight-mid: #ffa64d;
+  --highlight-soft: #ffe6cc;
+  --ink: #171717;
+  --shell: #ffffff;
+  --tile: #ffffff;
+  --tile-muted: #e8e4de;
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --primary-hover: #2a2a2a;
+  --secondary: #e8e4de;
+  --secondary-foreground: #171717;
+  --muted: #e8e4de;
+  --muted-foreground: #6b6b6b;
+  --accent: #ffe6cc;
+  --accent-foreground: #171717;
+  --destructive: #e11d48;
+  --border: #e4e4e4;
+  --input: #e4e4e4;
+  --ring: #ff8a1f;
+  --agree: #ff8a1f;
+  --agree-foreground: #171717;
+  --disagree: #e11d48;
+  --disagree-foreground: #ffffff;
+  --pass: #f4f4f4;
+  --pass-foreground: #161616;
+}
+
+.dark {
+  color-scheme: dark;
+  --highlight: #ff8a1f;
+  --highlight-hover: #ffa64d;
+  --highlight-ink: #ff8a1f;
+  --highlight-mid: #cc6a00;
+  --highlight-soft: #2a1500;
+  --ink: #f4f4f4;
+  --shell: #101010;
+  --tile: #1c1c1c;
+  --tile-muted: #262626;
+  --background: #141414;
+  --foreground: #f3f3f3;
+  --card: #1c1c1c;
+  --card-foreground: #f3f3f3;
+  --popover: #1c1c1c;
+  --popover-foreground: #f3f3f3;
+  --primary: #f4f4f4;
+  --primary-foreground: #141414;
+  --primary-hover: #e4e4e4;
+  --secondary: #262626;
+  --secondary-foreground: #f3f3f3;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #2a1500;
+  --accent-foreground: #ff8a1f;
+  --border: #2e2e2e;
+  --input: #2a2a2a;
+  --pass: #2a2a2a;
+  --pass-foreground: #f3f3f3;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: var(--input);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground antialiased;
+    font-family: var(--font-tight), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    background-color: var(--background);
+    background-image: none;
+    /* Red de seguridad: nada puede abrir scroll lateral. «clip» no rompe los elementos sticky. */
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-tight), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  /* Sin viudas: el navegador reparte las líneas para que la última no quede con una sola palabra. */
+  p,
+  li,
+  h2,
+  h3,
+  h4,
+  summary {
+    text-wrap: pretty;
+  }
+}
+
+@utility fluid-display {
+  font-size: clamp(1.35rem, min(2.6vw, 4.2vh), 3.15rem);
+  line-height: 0.9;
+}
+
+@utility fluid-quote {
+  font-size: clamp(1.05rem, min(1.55vw, 2.7vh), 1.85rem);
+  line-height: 1.12;
+}
+
+@utility fluid-copy {
+  font-size: clamp(0.75rem, min(0.85vw, 1.55vh), 0.875rem);
+  line-height: 1.35;
+}
+
+.highlight-fill {
+  background-color: var(--highlight);
+}
+
+.highlight-fill:hover {
+  background-color: var(--highlight-hover);
+}
+
+.terminal-numeric {
+  font-family: var(--font-tight), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+@keyframes carousel-shift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.carousel-shift {
+  animation: carousel-shift 42s linear infinite;
+}
+
+/* Titular de la portada en móvil: una línea que pasa sin parar de derecha a izquierda. */
+.title-marquee {
+  animation: carousel-shift 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-marquee {
+    animation: none;
+  }
+}
+
+.carousel-shift:hover {
+  animation-play-state: paused;
+}
+
+.carousel-card img,
+.carousel-card-copy,
+.carousel-card-lead {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carousel-card:hover img {
+  transform: scale(1.07);
+}
+
+.carousel-card:hover .carousel-card-copy {
+  transform: translateY(-1.2cqh);
+}
+
+.carousel-card:hover .carousel-card-lead {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-shift {
+    animation: none;
+  }
+
+  .carousel-card img,
+  .carousel-card-copy,
+  .carousel-card-lead {
+    transition: none;
+  }
+}
+
+/* ——— Web pública: retícula suiza ——— */
+
+.rail-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+
+@keyframes stripe-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.stripe-rise {
+  transform-origin: top;
+  animation: stripe-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.slow-spin {
+  animation: slow-spin 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripe-rise,
+  .slow-spin {
+    animation: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-in {
+    animation: none;
+  }
+}
+
+/* Muestra: los puntos de la retícula se encienden por turnos, como voces que entran en la muestra. */
+@keyframes sample-pick {
+  0%,
+  100% {
+    transform: scale(1);
+    fill: var(--color-rule);
+  }
+  3% {
+    transform: scale(2.667);
+    fill: var(--tone);
+  }
+  10% {
+    transform: scale(2.667);
+    fill: var(--tone);
+  }
+  14% {
+    transform: scale(1);
+    fill: var(--color-rule);
+  }
+}
+
+.sample-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sample-pick 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample-dot {
+    animation: none;
+  }
+}
+
+/* Índice de publicaciones: cada resultado nuevo entra con un fundido corto. */
+@keyframes list-fade {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.list-fade {
+  animation: list-fade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-fade {
+    animation: none;
+  }
+}
+
+@keyframes seat-in {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.seat-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seat-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seat-in {
+    animation: none;
+  }
+}
+
+/*
+ * Entrada de la portada: los elementos con data-hero-intro aparecen haciendo su animación
+ * de hover (parten de la postura de hover y vuelven al reposo mientras surgen).
+ * Solo relleno «backwards»: al terminar, el hover vuelve a funcionar con normalidad.
+ */
+@keyframes intro-consensus-top {
+  from {
+    translate: 0 12px;
+  }
+}
+
+@keyframes intro-consensus-left {
+  from {
+    translate: 10px -6px;
+  }
+}
+
+@keyframes intro-consensus-right {
+  from {
+    translate: -10px -6px;
+  }
+}
+
+@keyframes intro-vote {
+  from {
+    rotate: 90deg;
+  }
+}
+
+@keyframes intro-logo {
+  from {
+    rotate: 120deg;
+  }
+}
+
+[data-hero-intro] .pop-in circle {
+  animation: 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 0s) backwards;
+}
+
+[data-hero-intro] .pop-in circle:nth-of-type(1) {
+  animation-name: intro-consensus-top;
+}
+
+[data-hero-intro] .pop-in circle:nth-of-type(2) {
+  animation-name: intro-consensus-left;
+}
+
+[data-hero-intro] .pop-in circle:nth-of-type(3) {
+  animation-name: intro-consensus-right;
+}
+
+[data-hero-intro] .vote-mark {
+  animation: intro-vote 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--intro-delay, 0s) + var(--i, 0) * 30ms) backwards;
+}
+
+[data-hero-intro] > svg {
+  animation: intro-logo 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
+}
+
+/* Ronda del titular: gira muy rápido al aparecer y frena hasta quedarse en su giro lento. */
+@keyframes ronda-intro {
+  from {
+    rotate: -540deg;
+  }
+  to {
+    rotate: 0deg;
+  }
+}
+
+.ronda-intro {
+  animation: ronda-intro 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ronda-intro,
+  [data-hero-intro] .pop-in circle,
+  [data-hero-intro] .vote-mark,
+  [data-hero-intro] > svg {
+    animation: none;
+  }
+}
