@@ -25,11 +25,11 @@ export const democraciaInfraconstitucional: Article = {
   date: "2026-12-08",
   authors: [{ name: "Alejandro Peña", role: "Fundador y Director General" }],
   cover: {
-    src: "/home/pleno.jpg",
-    width: 1280,
-    height: 720,
-    alt: "Una sala institucional de piedra con largas filas de bancos de madera casi vacíos y unas pocas personas sentadas de espaldas.",
-    caption: "Bancos vacíos frente al estrado: la distancia entre la ciudadanía y sus instituciones.",
+    src: "/home/democracia-participativa-v-dem-europa.png",
+    width: 2560,
+    height: 1440,
+    alt: "Gráfico de barras del índice de democracia participativa de V-Dem: Suiza 0,82, Dinamarca 0,71, Noruega 0,70, Finlandia 0,69, Irlanda 0,67 y España 0,62, la última de los seis.",
+    caption: "España, a la cola en democracia participativa frente a Suiza, Dinamarca, Noruega, Finlandia e Irlanda. Fuente: V-Dem (2026).",
   },
   tags: ["Legitimidad", "Constitución", "Participación"],
   body: [

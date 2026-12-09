@@ -25,11 +25,11 @@ export const infraConstitutionalDemocracy: Article = {
   date: "2026-12-08",
   authors: [{ name: "Alejandro Peña", role: "Founder and Executive Director" }],
   cover: {
-    src: "/home/pleno.jpg",
-    width: 1280,
-    height: 720,
-    alt: "A stone institutional chamber with long rows of almost empty wooden benches and a few people seated with their backs to the camera.",
-    caption: "Empty benches facing the rostrum: the distance between citizens and their institutions.",
+    src: "/home/participatory-democracy-v-dem-europe.png",
+    width: 2560,
+    height: 1440,
+    alt: "Bar chart of the V-Dem participatory democracy index: Switzerland 0.82, Denmark 0.71, Norway 0.70, Finland 0.69, Ireland 0.67 and Spain 0.62, the lowest of the six.",
+    caption: "Spain trails Switzerland, Denmark, Norway, Finland and Ireland in participatory democracy. Source: V-Dem (2026).",
   },
   tags: ["Legitimacy", "Constitution", "Participation"],
   body: [
