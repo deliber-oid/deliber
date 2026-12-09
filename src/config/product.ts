@@ -21,8 +21,10 @@ export const HOME_TITLE = `${PRODUCT_NAME} · ${SITE_TITLE}`;
 /**
  * Dominio público: con él se generan las URL canónicas, las de Open Graph y el mapa del sitio.
  * Va con www porque deliber.eu redirige a www.deliber.eu. La variable solo hace falta para otro dominio.
+ * Si la variable llega sin protocolo («deliber.eu»), se le añade https://; si no, new URL() rompe el build.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.deliber.eu").replace(/\/$/, "");
+const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.deliber.eu").trim().replace(/\/+$/, "");
+export const SITE_URL = /^https?:\/\//i.test(rawSiteUrl) ? rawSiteUrl : `https://${rawSiteUrl}`;
 
 /** Perfil de Deliber en Substack: ahí se suscribe la gente y se reenvían los artículos completos. */
 export const SUBSTACK_URL = (process.env.NEXT_PUBLIC_SUBSTACK_URL || "https://substack.com/@deliber").replace(/\/$/, "");
